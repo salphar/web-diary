@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>日記一覧</title>
+</head>
+<body>
+  <main>
+  <h1>日記一覧</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>日付</th>
+        <th>内容</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="diary : ${diaries}">
+        <td th:text="${diary.date}"></td>
+        <td th:text="${diary.content}"></td>
+      </tr>
+    </tbody>
+  </table>
+  </main>
+  <footer>
+    日記アプリケーション 2026
+  </footer>
+</body>
+</html>
