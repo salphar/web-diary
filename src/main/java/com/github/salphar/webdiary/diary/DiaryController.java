@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class DiaryController {
-  
+
   @GetMapping("/diary")
   public String listDiaries(Model model) {
 
@@ -20,5 +20,5 @@ public class DiaryController {
     model.addAttribute("diaries", diaries);
     return "diary/list";
   }
-  
+
 }
