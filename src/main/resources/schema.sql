@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS diaries(
+  id VARCHAR(64) PRIMARY KEY,
+  date DATE NOT NULL,
+  content TEXT NOT NULL
+);

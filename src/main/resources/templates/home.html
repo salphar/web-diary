@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>ホーム</title>
+</head>
+<body>
+  <main>
+  <h1>Hello World!</h1>
+  <p th:text="${comment}"></p>
+  <p>現在時刻は、<span th:text="${#temporals.format(dateTime, 'yyyy/MM/dd HH:mm')}"></span>です。</p>
+  <br>
+  <a th:href="@{/diary}">一覧</a>
+  <br>
+  <a th:href="@{/diary/create}">新規作成</a>
+  </main>
+</body>
+</html>
