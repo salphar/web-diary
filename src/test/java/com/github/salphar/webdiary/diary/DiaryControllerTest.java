@@ -12,10 +12,13 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.matchesPattern;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
@@ -39,6 +42,28 @@ class DiaryControllerTest {
         .andExpect(status().isOk())
         .andExpect(view().name("diary/list"))
         .andExpect(model().attribute("diaries", diaries));
+  }
+
+  @Test
+  void groupsDiaryEntriesByMonthWithNewestDatesFirst() throws Exception {
+    when(diaryService.getAllDiaries()).thenReturn(List.of(
+        new Diary("older", LocalDate.of(2026, 12, 1), "12月の古い日記"),
+        new Diary("newest", LocalDate.of(2027, 1, 2), "1月の日記"),
+        new Diary("recent", LocalDate.of(2026, 12, 25), "12月の新しい日記")));
+
+    mockMvc.perform(get("/diary"))
+        .andExpect(status().isOk())
+        .andExpect(content().string(matchesPattern(
+            "(?s).*2027年1月.*1月の日記.*2026年12月.*12月の新しい日記.*12月の古い日記.*")));
+  }
+
+  @Test
+  void showsAnEmptyStateWhenThereAreNoDiaries() throws Exception {
+    when(diaryService.getAllDiaries()).thenReturn(List.of());
+
+    mockMvc.perform(get("/diary"))
+        .andExpect(status().isOk())
+        .andExpect(content().string(containsString("まだ日記がありません。")));
   }
 
   @ParameterizedTest

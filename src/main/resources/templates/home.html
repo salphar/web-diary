@@ -1,18 +1,33 @@
 <!DOCTYPE html>
-<html xmlns="http://www.thymeleaf.org">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>ホーム</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ホーム | 日記</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/home.css}">
 </head>
 <body>
-  <main>
-  <h1>Hello World!</h1>
-  <p th:text="${comment}"></p>
-  <p>現在時刻は、<span th:text="${#temporals.format(dateTime, 'yyyy/MM/dd HH:mm')}"></span>です。</p>
-  <br>
-  <a th:href="@{/diary}">一覧</a>
-  <br>
-  <a th:href="@{/diary/create}">新規作成</a>
+  <header class="app-header">
+    <div class="page-container app-header__inner">日記</div>
+  </header>
+  <main class="page-container home-main">
+    <div class="panel">
+      <div class="home-overview">
+        <h1 th:text="${comment}">こんにちは！</h1>
+        <p class="home-date">
+          <span>現在時刻</span>
+          <time th:attr="datetime=${#temporals.formatISO(dateTime)}"
+                th:text="${#temporals.format(dateTime, 'yyyy/MM/dd HH:mm')}">
+            2026/12/19 12:00
+          </time>
+        </p>
+      </div>
+      <nav class="home-actions" aria-label="日記の操作">
+        <a class="button button--secondary" th:href="@{/diary}">日記一覧</a>
+        <a class="button button--primary" th:href="@{/diary/create}">新しく書く</a>
+      </nav>
+    </div>
   </main>
 </body>
 </html>

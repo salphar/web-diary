@@ -1,0 +1,130 @@
+.diary-main {
+  padding-block: var(--space-2);
+}
+
+.diary-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-block-end: var(--space-1);
+}
+
+.diary-heading h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.25;
+}
+
+.diary-empty {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.diary-month + .diary-month {
+  margin-block-start: var(--space-2);
+}
+
+.diary-month h2 {
+  margin: 0 0 var(--space-1);
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 左に日付、右に残りの幅を使った本文を置く。 */
+.timeline-entry {
+  display: grid;
+  grid-template-columns: clamp(2.75rem, 10vw, 4.5rem) minmax(0, 1fr);
+  gap: var(--space-05);
+}
+
+.timeline-entry time {
+  color: var(--color-muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-content {
+  position: relative;
+  margin: 0;
+  padding-inline-start: var(--space-1);
+  padding-block-end: 1.5rem;
+  border-inline-start: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.timeline-content::before {
+  position: absolute;
+  inset-inline-start: -0.28125rem;
+  inset-block-start: 0.5rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-main);
+  content: "";
+}
+
+.timeline-entry:last-child .timeline-content {
+  padding-block-end: 0;
+}
+
+.diary-form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.diary-field {
+  display: grid;
+  gap: var(--space-05);
+  min-inline-size: 0;
+}
+
+.diary-field label {
+  font-weight: 700;
+}
+
+.diary-field input,
+.diary-field textarea {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: var(--space-05) var(--space-1);
+  border: 1px solid var(--color-muted);
+  border-radius: 0.25rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.diary-field input {
+  inline-size: 12rem;
+}
+
+.diary-field textarea {
+  inline-size: 100%;
+  resize: vertical;
+}
+
+.diary-field input:focus-visible,
+.diary-field textarea:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}
+
+.diary-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-05);
+  padding-block-start: var(--space-1);
+  border-block-start: 1px solid var(--color-border);
+}

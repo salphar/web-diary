@@ -1,0 +1,37 @@
+.home-main {
+  padding-block: var(--space-2);
+}
+
+.home-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.home-overview h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.25;
+}
+
+.home-date {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-05);
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.857rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-05);
+  margin-block-start: var(--space-2);
+  padding-block-start: var(--space-1);
+  border-block-start: 1px solid var(--color-border);
+}

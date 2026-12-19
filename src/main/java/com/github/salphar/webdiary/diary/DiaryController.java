@@ -1,7 +1,12 @@
 package com.github.salphar.webdiary.diary;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,7 +27,12 @@ public class DiaryController {
   @GetMapping
   public String listDiaries(Model model) {
     List<Diary> diaries = diaryService.getAllDiaries();
+    Map<YearMonth, List<Diary>> diariesByMonth = diaries.stream()
+        .sorted(Comparator.comparing(Diary::date).reversed())
+        .collect(Collectors.groupingBy(
+            diary -> YearMonth.from(diary.date()), LinkedHashMap::new, Collectors.toList()));
     model.addAttribute("diaries", diaries);
+    model.addAttribute("diariesByMonth", diariesByMonth);
     return "diary/list";
   }
 
