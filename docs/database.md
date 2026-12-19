@@ -10,7 +10,7 @@
 
 `spring.sql.init.mode=always` により、Spring Boot がファイルモードでも起動時に [`schema.sql`](../src/main/resources/schema.sql) を実行します。`CREATE TABLE IF NOT EXISTS` で初回起動時に空の `diaries` テーブルを作成し、以降の起動では既存のテーブルをそのまま使います。
 
-`WebdiaryApplicationTests` は、テスト専用のインメモリDBに接続します。
+`WebdiaryApplicationTests` はテスト専用のインメモリ DB に接続します。`DiaryPersistenceTest` は一時ディレクトリに H2 ファイルを作成し、アプリの再起動後も日記を取得できることを確認します。
 
 ## `diaries` テーブル
 
@@ -30,3 +30,5 @@
 | 一覧取得 | `SELECT * FROM diaries` で全件を取得し、各行を `Diary` レコードに変換します。取得順はデータベースに依存します。 |
 | 更新 | `id` で行を指定し、日付と本文を更新します。 |
 | 削除 | `id` で行を指定し、該当する日記を削除します。 |
+
+このうち、画面から利用できるのは作成と一覧取得です。[処理の流れ](architecture.md) ではリクエストごとの呼び出し順を、[データ構造](data-model.md) では取得した日記を月別に並べる方法を説明しています。
