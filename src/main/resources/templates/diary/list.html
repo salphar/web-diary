@@ -1,31 +1,36 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>日記一覧</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日記一覧 | 日記</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/diary.css}">
 </head>
 <body>
-  <main>
-  <h1>日記一覧</h1>
-  <table>
-    <thead>
-      <tr>
-        <th>日付</th>
-        <th>内容</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr th:each="diary : ${diaries}">
-        <td th:text="${diary.date}"></td>
-        <td th:text="${diary.content}"></td>
-      </tr>
-    </tbody>
-  </table>
-  <br>
-  <a th:href="@{/}">戻る</a>
+  <header class="app-header">
+    <div class="page-container app-header__inner">
+      <a class="app-header__link" th:href="@{/}">日記</a>
+    </div>
+  </header>
+  <main class="page-container diary-main">
+    <div class="diary-heading">
+      <h1>日記一覧</h1>
+      <a class="button button--primary" th:href="@{/diary/create}">新しく書く</a>
+    </div>
+    <div class="panel">
+      <p class="diary-empty" th:if="${#lists.isEmpty(diaries)}">まだ日記がありません。</p>
+      <section class="diary-month" th:each="month : ${diariesByMonth}">
+        <h2 th:text="|${month.key.year}年${month.key.monthValue}月|">2026年12月</h2>
+        <ol class="timeline" role="list">
+          <li class="timeline-entry" th:each="diary : ${month.value}">
+            <time th:attr="datetime=${diary.date}"
+                  th:text="${#temporals.format(diary.date, 'M/d')}">12/20</time>
+            <p class="timeline-content" th:text="${diary.content}">日記の本文</p>
+          </li>
+        </ol>
+      </section>
+    </div>
   </main>
-  <footer>
-    日記アプリケーション 2026
-  </footer>
 </body>
 </html>

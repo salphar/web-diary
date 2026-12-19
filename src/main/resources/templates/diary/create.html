@@ -1,32 +1,36 @@
 <!DOCTYPE html>
-<html xmlns="http://thymeleaf.org">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>日記作成</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日記作成 | 日記</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/diary.css}">
 </head>
 <body>
-  <main>
-    <h1>日記作成</h1>
-    <table>
-      <form th:action="@{/diary/create}" method="post">
-        <tr>
-          <td><label for="diary-date">日付</label></td>
-          <td>
-            <input id="diary-date" type="date" name="date" th:value="${date}">
-          </td>
-        </tr>
-        <tr>
-          <td><label for="diary-content">内容</label></td>
-          <td><textarea id="diary-content" name="content"></textarea></td>
-        </tr>
-        <tr>
-          <td colspan="2"><input type="submit" value="作成"></td>
-        </tr>
-      </form>
-    </table>
+  <header class="app-header">
+    <div class="page-container app-header__inner">
+      <a class="app-header__link" th:href="@{/}">日記</a>
+    </div>
+  </header>
+  <main class="page-container diary-main">
+    <div class="diary-heading">
+      <h1>日記作成</h1>
+    </div>
+    <form class="panel diary-form" th:action="@{/diary/create}" method="post">
+      <div class="diary-field">
+        <label for="diary-date">日付</label>
+        <input id="diary-date" type="date" name="date" th:value="${date}" required>
+      </div>
+      <div class="diary-field">
+        <label for="diary-content">本文</label>
+        <textarea id="diary-content" name="content" rows="10"></textarea>
+      </div>
+      <div class="diary-form-actions">
+        <a class="button button--secondary" th:href="@{/diary}">一覧に戻る</a>
+        <button class="button button--primary" type="submit">保存</button>
+      </div>
+    </form>
   </main>
-  <footer>
-    日記アプリケーション 2026
-  </footer>
 </body>
 </html>
